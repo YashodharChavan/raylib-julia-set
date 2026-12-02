@@ -1,7 +1,7 @@
 const r = require("raylib");
 const g = require("./geometry");
 
-function setup() {
+const setup = () => {
     const world = {
         windowWidth: 600,
         windowHeight: 500,
@@ -22,34 +22,34 @@ function setup() {
     r.SetTargetFPS(60);
 
     return world;
-}
+};
 
-function isStable(Z) {
+const isStable = (Z) => {
     return g.square(Z.r) + g.square(Z.i) < 4;
-}
+};
 
-function toComplex(x, y) {
+const toComplex = (x, y) => {
     return {
         r: x,
         i: y,
     };
-}
+};
 
-function addComplex(C1, C2) {
+const addComplex = (C1, C2) => {
     return {
         r: C1.r + C2.r,
         i: C1.i + C2.i,
     };
-}
+};
 
-function mulComplex(C1, C2) {
+const mulComplex = (C1, C2) => {
     return {
         r: C1.r * C2.r - C1.i * C2.i,
         i: C1.r * C2.i + C1.i * C2.r,
     };
-}
+};
 
-function isMandlebrotPoint(Z, n, C) {
+const isJuliaSetPoint = (Z, n, C) => {
     while (n > 0) {
         if (!isStable(Z)) return false;
         const Zsq = mulComplex(Z, Z);
@@ -59,9 +59,9 @@ function isMandlebrotPoint(Z, n, C) {
     }
 
     return true;
-}
+};
 
-function detectZoom(world) {
+const detectZoom = (world) => {
     const wheel = r.GetMouseWheelMove();
     if (wheel === 0) return;
 
@@ -82,13 +82,13 @@ function detectZoom(world) {
     };
 
     world.scale = newScale;
-}
+};
 
-function isRunning() {
+const isRunning = () => {
     return !r.WindowShouldClose();
-}
+};
 
-function drawMandelbrot(world) {
+const drawMandelbrot = (world) => {
     for (let y = 0; y < world.windowHeight; y++) {
         for (let x = 0; x < world.windowWidth; x++) {
             const posX = x - world.origin.x;
@@ -96,7 +96,7 @@ function drawMandelbrot(world) {
 
             const Z = toComplex(world.scale * posX, world.scale * posY);
 
-            if (isMandlebrotPoint(Z, world.iteration, world.initialC))
+            if (isJuliaSetPoint(Z, world.iteration, world.initialC))
                 r.DrawPixel(
                     world.origin.x + posX,
                     world.origin.y + posY,
@@ -104,9 +104,9 @@ function drawMandelbrot(world) {
                 );
         }
     }
-}
+};
 
-function draw(world) {
+const draw = (world) => {
     r.BeginDrawing();
     r.ClearBackground(r.BLACK);
 
@@ -114,13 +114,13 @@ function draw(world) {
     detectZoom(world);
 
     r.EndDrawing();
-}
+};
 
-function update(world) {}
+const update = (world) => {};
 
-function tearDown() {
+const tearDown = () => {
     r.CloseWindow();
-}
+};
 
 module.exports = {
     setup,
